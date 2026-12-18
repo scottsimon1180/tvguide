@@ -1,0 +1,154 @@
+/* The grid: channels down, time across. One scroll box; the time ruler sticks
+   to its top and the channel column to its left. js/views/grid.js sets
+   --ppm (pixels per minute) so 90 minutes fit an iPhone and 3 hours a desktop. */
+.view--grid { scroll-padding: 30px 0 0 78px; }
+.grid {
+  --label-w: 78px;
+  --row-h: 58px;
+  --ruler-h: 30px;
+  position: relative;
+  min-width: 100%;
+  width: calc(var(--label-w) + var(--minutes) * var(--ppm));
+  padding-bottom: 12px;
+}
+@media (min-width: 900px) {
+  .grid { --label-w: 132px; --row-h: 54px; }
+  .view--grid { scroll-padding-left: 132px; scrollbar-gutter: stable; }
+}
+
+.grid__ruler {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  height: var(--ruler-h);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--divider);
+}
+.grid__corner {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  flex: none;
+  width: var(--label-w);
+  background: var(--canvas);
+}
+.grid__times { position: relative; flex: 1; }
+.grid__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 7px 0 0 7px;
+  border-left: 1px solid var(--divider);
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  white-space: nowrap;
+}
+
+.grid__row {
+  display: flex;
+  height: var(--row-h);
+}
+.grid__channel {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--label-w);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 8px 0 12px;
+  background: var(--canvas);
+  border-right: 1px solid var(--divider);
+  font-size: var(--text-footnote);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.grid__channel .channel-label { flex-wrap: wrap; gap: 0 4px; }
+.grid__channel .channel-label b {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text);
+}
+@media (max-width: 899.98px) {
+  .grid__channel { padding: 0 4px 0 8px; }
+}
+.grid__network {
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid__track { position: relative; flex: 1; }
+
+.cell {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  border-top: 1px solid var(--surface-rim);
+  line-height: 1.25;
+}
+.cell:hover { background: var(--surface-pressed); }
+.cell:active { background: var(--surface-pressed); }
+.cell[aria-current="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.cell.is-past { background: var(--surface-low); border-top-color: transparent; }
+.cell.is-past .cell__title { color: var(--text-2); font-weight: 500; }
+
+/* A show that began before the scrolled-to time keeps its name in view:
+   js/views/grid.js sets --shift to how much of the cell is behind the
+   channel column. */
+.cell__text {
+  min-width: 0;
+  max-width: 100%;
+  margin-left: var(--shift, 0px);
+}
+.cell__title,
+.cell__sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cell__title { font-size: var(--text-subhead); font-weight: 600; }
+.cell__sub { font-size: var(--text-footnote); color: var(--text-3); }
+.cell--narrow { padding: 0 3px; }
+.cell--narrow .cell__text { display: none; }
+
+.grid__empty {
+  /* Sticks just right of the channel column, wherever the grid is scrolled. */
+  position: sticky;
+  left: var(--label-w);
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  padding-left: 10px;
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+}
+
+/* Now: one green line down the grid, under the ruler and the channel column. */
+.grid__now {
+  position: absolute;
+  top: var(--ruler-h);
+  bottom: 0;
+  z-index: 1;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.cell__new { color: var(--accent); font-weight: 600; margin-right: 5px; }

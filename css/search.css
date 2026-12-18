@@ -1,0 +1,97 @@
+/* Search: a view of its own on the iPhone, a list under the search field on
+   a desktop. Results are grouped by day. */
+.search-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: calc(var(--safe-top) + 10px) 16px 10px;
+  background: var(--header);
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-3);
+}
+.search-field .icon { font-size: 16px; }
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text);
+}
+.search-field input::placeholder { color: var(--text-3); }
+.search-field:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+.search-field--top { width: 260px; height: 34px; }
+
+.search-results { padding-bottom: 16px; }
+.search-day {
+  margin: 18px 16px 6px;
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  font-weight: 500;
+}
+.search-day:first-child { margin-top: 10px; }
+
+.result {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  padding: 9px 16px;
+}
+.result + .result::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 1px solid var(--divider);
+}
+.result:hover, .result:active { background: rgba(255, 255, 255, 0.05); }
+.result__title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result__episode {
+  color: var(--text-2);
+  font-size: var(--text-subhead);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result__when { color: var(--text-3); font-size: var(--text-footnote); }
+
+.search-message {
+  overflow-wrap: anywhere;
+  padding: 28px 24px;
+  color: var(--text-3);
+  font-size: var(--text-subhead);
+  text-align: center;
+}
+
+/* Desktop: results drop down under the top bar's search field. */
+.search-popover {
+  position: absolute;
+  top: 6px;
+  right: 16px;
+  z-index: 30;
+  width: 420px;
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  border-radius: var(--radius-m);
+  background: var(--surface-low);
+  border-top: 1px solid var(--surface-rim);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- iOS 26+ blurs the top of a Home Screen web app unless it finds a solid,
+     fixed band at the top edge to colour its status bar from: .status-band in
+     css/layout.css. `default` lays the page out below iOS's bar. iOS reads
+     this only when the app is added to the Home Screen. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TV Guide">
+<meta name="theme-color" content="#151518">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>TV Guide</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/grid.css">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/details.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/search.css">
+<!-- Every SVG lives in js/ICONS_linked.js, which adds each one to the page as
+     <symbol id="icon-NAME">. `defer` runs it after parsing, before main.js. -->
+<script src="js/ICONS_linked.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="status-band" aria-hidden="true"></div>
+
+<div class="app" id="app" data-view="list" data-state="loading">
+  <header class="topbar" id="topbar">
+    <label class="day-picker">
+      <span class="day-picker__label" id="day-label">Today</span>
+      <svg class="icon day-picker__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+      <select id="day-select" aria-label="Day"></select>
+    </label>
+    <button class="pill-button" id="time-button" type="button">Prime time</button>
+    <div class="filters" id="filters" role="group" aria-label="Show only">
+      <button class="chip" type="button" data-filter="new" aria-pressed="false">New</button>
+      <button class="chip" type="button" data-filter="movies" aria-pressed="false">Movies</button>
+      <button class="chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
+      <button class="chip" type="button" data-filter="news" aria-pressed="false">News</button>
+    </div>
+    <div class="topbar__end">
+      <label class="search-field search-field--top">
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        <input type="search" id="top-search" placeholder="Search shows" autocomplete="off" spellcheck="false" aria-label="Search shows">
+      </label>
+      <button class="icon-button" id="top-settings" type="button" aria-label="Settings">
+        <svg class="icon" aria-hidden="true"><use href="#icon-gear"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="views">
+      <section class="view view--list" id="list-view" aria-label="Now and next"></section>
+      <section class="view view--grid" id="grid-view" aria-label="Guide grid"></section>
+      <section class="view view--search" id="search-view" aria-label="Search">
+        <div class="search-bar">
+          <label class="search-field">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input type="search" id="phone-search" placeholder="Search shows" autocomplete="off" spellcheck="false" aria-label="Search shows" enterkeyhint="search">
+          </label>
+        </div>
+        <div class="search-results" id="phone-results"></div>
+      </section>
+      <div class="notice" id="notice" hidden></div>
+    </div>
+    <aside class="panel" id="panel" aria-label="Show details" hidden>
+      <div class="panel__head">
+        <button class="icon-button" id="panel-close" type="button" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#icon-xmark"></use></svg>
+        </button>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </aside>
+    <div class="search-popover" id="top-results" hidden></div>
+  </main>
+
+  <nav class="tab-bar" aria-label="Views">
+    <button class="tab" type="button" data-tab="list" aria-pressed="true">
+      <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
+      <span>Now</span>
+    </button>
+    <button class="tab" type="button" data-tab="grid" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+      <span>Grid</span>
+    </button>
+    <button class="tab" type="button" data-tab="search" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+      <span>Search</span>
+    </button>
+    <button class="tab" type="button" data-tab="settings" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#icon-gear"></use></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<section class="setup" id="setup" hidden>
+  <form class="setup__form" id="setup-form" autocomplete="off">
+    <svg class="setup__logo" aria-hidden="true"><use href="#icon-logo-masked"></use></svg>
+    <h1 class="setup__title">TV Guide</h1>
+    <p class="setup__text" id="setup-text">Enter your access key to load the listings.</p>
+    <input class="setup__input" id="setup-key" type="password" placeholder="Access key" autocapitalize="off" spellcheck="false" aria-label="Access key" required>
+    <input class="setup__input" id="setup-proxy" type="url" placeholder="Proxy address (this PC only)" autocapitalize="off" spellcheck="false" aria-label="Proxy address" hidden>
+    <p class="setup__help">It's in worker/access-key.txt on your PC.</p>
+    <button class="primary-button" type="submit">Save</button>
+  </form>
+</section>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet__header" id="sheet-header">
+      <span></span>
+      <h2 class="sheet__title" id="sheet-title"></h2>
+      <button class="sheet__done" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet__body" id="sheet-body"></div>
+  </div>
+</div>
+</body>
+</html>

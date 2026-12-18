@@ -1,0 +1,101 @@
+/* Now & next (iPhone): one row per channel. The channel, what's on at the
+   chosen time with a thin progress bar while it's live, then what's next. */
+.list { padding-bottom: 12px; }
+
+.row {
+  position: relative;
+  padding: 10px 16px 11px;
+}
+.row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.channel-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  white-space: nowrap;
+}
+.channel-label b { color: var(--text-2); font-weight: 600; }
+.channel-label .icon { font-size: 11px; color: var(--accent); }
+.channel-label span { overflow: hidden; text-overflow: ellipsis; }
+
+.row__now,
+.row__next {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-s);
+}
+.row__now { margin-top: 2px; }
+.row__now:active, .row__next:active { background: rgba(255, 255, 255, 0.05); }
+
+.row__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.row__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.row__time {
+  flex: none;
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+}
+
+.progress {
+  height: 3px;
+  margin: 7px 0 6px;
+  border-radius: 2px;
+  background: var(--divider);
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.row:not(.is-live) .progress { display: none; }
+.row:not(.is-live) .row__next { margin-top: 3px; }
+
+.row__next { font-size: var(--text-subhead); color: var(--text-2); }
+.row__next-time {
+  flex: none;
+  min-width: 66px;
+  color: var(--text-3);
+}
+.row__next-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row__empty {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: var(--text-subhead);
+}
+
+.row .tag { flex: none; align-self: center; }
+
+/* A filter is on and this doesn't match it. */
+.is-dim { opacity: 0.32; }

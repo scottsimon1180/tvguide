@@ -1,0 +1,53 @@
+/* Design tokens, from remote[PC] (css/tokens.css and docs/design.md there).
+   Dark only. Every other stylesheet uses these names. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --header: #151518;
+  --canvas: #17171A;
+  --surface-low: #212326;
+  --toolbar: #24282B;
+  --surface: #2C3234;
+  --surface-pressed: #363C3F;
+  --surface-rim: #424749;
+  --key: #484C4D;
+  --divider: #3A4043;
+
+  /* Ink */
+  --text: #FFFFFF;
+  --text-2: #B9B9BA;
+  --text-3: #868D94;
+  --icon: #868D94;
+
+  /* Signals: green means active, everywhere */
+  --accent: #77B830;
+  --accent-ink: #10140C;
+  --accent-soft: rgba(119, 184, 48, 0.16);
+  --danger: #C76659;
+  --danger-soft: rgba(199, 102, 89, 0.18);
+
+  /* Type: SF Pro on Apple devices, Segoe UI on Windows */
+  --font: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --text-caption: 12px;
+  --text-footnote: 13px;
+  --text-subhead: 15px;
+  --text-body: 17px;
+  --text-title: 22px;
+  --text-large: 28px;
+
+  /* Geometry */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tab-bar: 49px;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0.01s; }
+}

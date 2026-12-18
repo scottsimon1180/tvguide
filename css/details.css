@@ -1,0 +1,41 @@
+/* Show details: the same content in the iPhone's sheet and the desktop's panel. */
+.details { display: grid; gap: 14px; overflow-wrap: anywhere; }
+
+.details__head { display: grid; gap: 4px; }
+.details__title {
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+.details__episode { color: var(--text-2); font-size: var(--text-body); }
+.details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--text-2);
+  font-size: var(--text-subhead);
+}
+.details__tags:empty { display: none; }
+
+.details__when {
+  display: grid;
+  gap: 2px;
+  color: var(--text-2);
+  font-size: var(--text-subhead);
+}
+.details__when b { color: var(--text); font-weight: 600; }
+
+.details__text {
+  color: var(--text);
+  font-size: var(--text-subhead);
+  line-height: 1.45;
+}
+.details__section { display: grid; gap: 4px; }
+.details__section h3 {
+  color: var(--text-3);
+  font-size: var(--text-footnote);
+  font-weight: 500;
+}
+.details__section p { color: var(--text-2); font-size: var(--text-subhead); line-height: 1.45; }
